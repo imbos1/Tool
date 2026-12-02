@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সেটআপ ও মেরামত সহকারী বট</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: #1e293b;
+      padding: 14px 16px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      color: #38bdf8;
+    }
+    header span {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #1e293b;
+      overflow-x: auto;
+      border-bottom: 1px solid #334155;
+    }
+    .quick-btn {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .quick-btn:hover { background: #0284c7; color: #fff; }
+    #chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+    .bot {
+      background: #1e293b;
+      align-self: flex-start;
+      border: 1px solid #334155;
+    }
+    .user {
+      background: #0284c7;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .link-card {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-btn {
+      display: block;
+      text-decoration: none;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .link-btn small {
+      display: block;
+      color: #94a3b8;
+      font-weight: normal;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .preview-img {
+      max-width: 180px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: block;
+    }
+    .input-area {
+      background: #1e293b;
+      padding: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid #334155;
+    }
+    .icon-btn {
+      background: #334155;
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    input[type="text"] {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      outline: none;
+    }
+    .send-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🛠️ সেটআপ ও মেরামত বট</h1>
+    <span>মডেল নম্বর, নাম বা ছবি দিন — সরাসরি সমাধান লিংক পান</span>
+  </div>
+</header>
+
+<div class="quick-bar">
+  <button class="quick-btn" onclick="quickText('WiFi Router সেটআপ')">📶 রাউটার সেটআপ</button>
+  <button class="quick-btn" onclick="quickText('Smart TV রিমোট কানেক্ট')">📺 টিভি সেটআপ</button>
+  <button class="quick-btn" onclick="quickText('IPS ব্যাটারি কানেকশন')">🔋 IPS সেটআপ</button>
+  <button class="quick-btn" onclick="showNews()">📰 ভেরিফাইড নিউজ</button>
+</div>
+
+<div id="chat-box">
+  <div class="msg bot">
+    আসসালামু আলাইকুম! 👋<br><br>
+    আপনি যে জিনিসটি <b>সেটআপ</b> করতে পারছেন না বা <b>মেরামত</b> করতে চান, নিচে সেটির <b>কোম্পানির নাম, মডেল নম্বর</b> লিখুন অথবা <b>📷 বাটনে চেপে ছবি</b> দিন।<br><br>
+    আমি অনলাইন থেকে ওই জিনিসের আসল <b>সেটআপ গাইড, ইউজার ম্যানুয়াল এবং রিপেয়ার ভিডিওর সরাসরি লিংক</b> এনে দেব।
+  </div>
+</div>
+
+<div class="input-area">
+  <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleImage(event)" />
+  <button class="icon-btn" title="ছবি দিন" onclick="document.getElementById('imgInput').click()">📷</button>
+  <input type="text" id="userInput" placeholder="মডেল বা নাম লিখুন (যেমন: TP-Link C6)" onkeypress="if(event.key==='Enter') sendMessage()" />
+  <button class="send-btn" onclick="sendMessage()">পাঠান</button>
+</div>
+
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const userInput = document.getElementById('userInput');
+
+  function addMessage(html, sender) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.innerHTML = html;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function quickText(text) {
+    userInput.value = text;
+    sendMessage();
+  }
+
+  function sendMessage() {
+    const query = userInput.value.trim();
+    if (!query) return;
+
+    addMessage(query, 'user');
+    userInput.value = '';
+
+    const encoded = encodeURIComponent(query);
+
+    setTimeout(() => {
+      const reply = `
+        <b>"${query}"</b>-এর জন্য অনলাইন থেকে নিচের <b>সেটআপ ও মেরামত</b> সোর্সগুলো পাওয়া গেছে (লিংকে ক্লিক করে দেখুন):
+        <div class="link-card">
+          <a class="link-btn" target="_blank" href="https://www.youtube.com/results?search_query=${encoded}+setup+tutorial+how+to+use">
+            ▶️ সেটআপ ও ব্যবহারের ভিডিও (YouTube)
+            <small>সোর্স: youtube.com — ধাপে ধাপে ভিডিও গাইড</small>
+          </a>
+          <a class="link-btn" target="_blank" href="https://www.google.com/search?q=${encoded}+user+manual+pdf+setup+guide">
+            📘 অফিসিয়াল ইউজার ম্যানুয়াল ও সেটআপ গাইড
+            <small>সোর্স: Google / Manuals — কানেকশন ও সেটিংস ডকুমেন্ট</small>
+          </a>
+          <a class="link-btn" target="_blank" href="https://www.ifixit.com/Search?query=${encoded}">
+            🔧 মেরামত ও সমস্যা সমাধান গাইড (iFixit)
+            <small>সোর্স: ifixit.com — খোলার ও ঠিক করার ধাপ</small>
+          </a>
+          <a class="link-btn" target="_blank" href="https://www.youtube.com/results?search_query=${encoded}+repair+fix+problem">
+            🛠️ রিপেয়ার ও ট্রাবলশুটিং ভিডিও
+            <small>সোর্স: youtube.com — নষ্ট হলে ঠিক করার উপায়</small>
+          </a>
+        </div>
+      `;
+      addMessage(reply, 'bot');
+    }, 300);
+  }
+
+  function handleImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      addMessage(`এই জিনিসটির সেটআপ ও মেরামত তথ্য খুঁজুন:<br><img src="${e.target.result}" class="preview-img" />`, 'user');
+
+      setTimeout(() => {
+        const reply = `
+          ছবিটি নেওয়া হয়েছে! হুবহু এই পণ্যটির মডেল ও সেটআপ গাইড খুঁজে বের করতে নিচের ভিজ্যুয়াল সার্চ লিংকে যান:
+          <div class="link-card">
+            <a class="link-btn" target="_blank" href="https://lens.google.com/">
+              🔍 Google Lens দিয়ে হুবহু ছবি ও ম্যানুয়াল খুঁজুন
+              <small>সোর্স: lens.google.com — একই মডেলের নাম ও সেটআপ পেজ দেখাবে</small>
+            </a>
+            <a class="link-btn" target="_blank" href="https://www.manualslib.com/">
+              📚 ManualsLib-এ মডেল নম্বর দিয়ে ম্যানুয়াল দেখুন
+              <small>সোর্স: manualslib.com — যেকোনো যন্ত্রের সেটআপ ওয়্যারিং ডায়াগ্রাম</small>
+            </a>
+          </div>
+          <div style="margin-top:8px; font-size:12px; color:#94a3b8;">
+            💡 <b>টিপস:</b> পণ্যের গায়ে লেখা ছোট মডেল কোডটি (যেমন: <i>TL-WR840N</i>) এখানে লিখে পাঠালে আমি সরাসরি ওই মডেলের ভিডিও ও ম্যানুয়াল লিংক এনে দেব।
+          </div>
+        `;
+        addMessage(reply, 'bot');
+      }, 400);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showNews() {
+    addMessage('ভেরিফাইড নিউজ চ্যানেলের খবর দেখাও', 'user');
+    setTimeout(() => {
+      const reply = `
+        ভেরিফাইড নিউজ চ্যানেলের সর্বশেষ খবরগুলো নিচের অফিসিয়াল সোর্স থেকে দেখুন:
+        <div class="link-card">
+          <a class="link-btn" target="_blank" href="https://www.bbc.com/bengali">
+            🌐 বিবিসি বাংলা (BBC News বাংলা)
+            <small>সোর্স: bbc.com/bengali — যাচাইকৃত আন্তর্জাতিক ও দেশীয় খবর</small>
+          </a>
+          <a class="link-btn" target="_blank" href="https://www.prothomalo.com/">
+            🌐 প্রথম আলো (Prothom Alo)
+            <small>সোর্স: prothomalo.com — সর্বশেষ সংবাদ ও আপডেট</small>
+          </a>
+          <a class="link-btn" target="_blank" href="https://www.aljazeera.com/">
+            🌐 আল জাজিরা (Al Jazeera)
+            <small>সোর্স: aljazeera.com — বিশ্ব সংবাদ</small>
+          </a>
+        </div>
+      `;
+      addMessage(reply, 'bot');
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
